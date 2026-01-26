@@ -3,7 +3,7 @@
 
 name: sinhala-mcp
 description: Production-ready MCP server that translates Sinhala/Singlish instructions into English technical prompts using Google Gemini AI. Includes retry logic, timeout handling, input validation, and health checks.
-version: 0.1.0
+version: 0.1.1
 license: MIT
 
 # Start command using uvx for direct execution without installation
