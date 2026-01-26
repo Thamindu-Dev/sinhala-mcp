@@ -209,7 +209,7 @@ Implement profile photo upload feature:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/sinhala-mcp.git
+git clone https://github.com/Thamindu-Dev/sinhala-mcp.git
 cd sinhala-mcp
 
 # Install dependencies
@@ -307,9 +307,25 @@ Contributions are welcome! Please feel free to:
 
 MIT License - see [LICENSE](LICENSE) for details.
 
+## 🔧 Troubleshooting
+
+### Common Issues
+
+1.  **"GEMINI_API_KEY not found" Error**
+    - Ensure you have added the key to your configuration file (Claude Desktop or VS Code).
+    - If using the terminal, ensure you ran `export GEMINI_API_KEY=...` (Mac/Linux) or `$env:GEMINI_API_KEY=...` (Windows).
+    - Restart your MCP client after changing the configuration.
+
+2.  **Connection Refused / Server Error**
+    - Check if you have the latest version installed: `uv tool upgrade sinhala-mcp`
+    - Verify your internet connection (Google Gemini API requires internet access).
+
+3.  **Translation is empty or incorrect**
+    - The model might have blocked the content due to safety settings. Try rephrasing the instruction.
+
 ## 🆘 Support
 
-- **Report Issues**: [GitHub Issues](https://github.com/yourusername/sinhala-mcp/issues)
+- **Report Issues**: [GitHub Issues](https://github.com/Thamindu-Dev/sinhala-mcp/issues)
 - **Documentation**: This README
 - **MCP Protocol**: [modelcontextprotocol.io](https://modelcontextprotocol.io/)
 
@@ -327,6 +343,13 @@ Built with:
 - [ ] Custom system prompt configuration
 - [ ] Translation history/caching
 - [ ] Web UI for testing
+
+## 👨‍💻 About the Developer
+
+**sinhala-mcp** was created by **Thamindu Hatharasinha**.
+
+- 🌐 **Portfolio**: [www.thamidu.me](https://www.thamidu.me)
+- 🐙 **GitHub**: [Thamindu-Dev](https://github.com/Thamindu-Dev)
 
 ---
 

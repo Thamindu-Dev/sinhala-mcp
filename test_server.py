@@ -14,7 +14,7 @@ if sys.platform == "win32":
 sys.path.insert(0, "src")
 
 from mcp.client.session import ClientSession
-from mcp.client.stdio import stdio_client
+from mcp.client.stdio import stdio_client, StdioServerParameters
 
 
 async def test_server():
@@ -28,13 +28,14 @@ async def test_server():
         print("   Set it with: export GEMINI_API_KEY='your-key-here'")
         print("   Testing with mock response...\n")
     else:
-        print(f"✅ GEMINI_API_KEY found ({api_key[:10]}...)\n")
+        print(f"✅ GEMINI_API_KEY found (Masked: ************{api_key[-4:] if len(api_key) > 4 else '****'})\n")
 
     # Start the server
-    server_params = {
-        "command": sys.executable,
-        "args": ["-m", "src.sinhala_mcp.server"],
-    }
+    server_params = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "sinhala_mcp.server"],
+        env=os.environ.copy()
+    )
 
     try:
         async with stdio_client(server_params) as (read, write):

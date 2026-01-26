@@ -38,6 +38,7 @@ MAX_INSTRUCTION_LENGTH = 5000
 API_TIMEOUT_SECONDS = 30
 MAX_RETRIES = 2
 RETRY_DELAY_SECONDS = 1
+DEFAULT_MODEL = "gemini-2.0-flash-exp"
 
 # System prompt for translation
 TRANSLATION_SYSTEM_PROMPT = """Act as a Senior Technical Product Manager. Translate this Sinhala/Singlish input into a precise, step-by-step English technical specification for an AI coding agent.
@@ -50,7 +51,7 @@ Rules:
 - Keep it concise but complete
 
 Example:
-Input: "mama dashboard eka hadanna one"
+Input: "mama dashboard ekak hadanna one"
 Output: "Create a data dashboard with metrics visualization, filtering capabilities, and responsive layout. Include authentication and user-specific data views."
 """
 
@@ -92,7 +93,7 @@ def validate_instruction(instruction: str) -> tuple[bool, str | None]:
 async def translate_with_gemini(
     client: genai.Client,
     instruction: str,
-    model: str = "gemini-2.0-flash-exp",
+    model: str = DEFAULT_MODEL,
 ) -> str:
     """Translate instruction using Gemini AI with retry logic.
 
@@ -317,7 +318,7 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             # Simple test with minimal request
             await asyncio.wait_for(
                 client.aio.models.generate_content(
-                    model="gemini-2.0-flash-exp",
+                    model=DEFAULT_MODEL,
                     contents="test",
                 ),
                 timeout=5.0,

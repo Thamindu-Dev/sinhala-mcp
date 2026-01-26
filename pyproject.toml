@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-    { name = "sinhala-mcp Contributors" }
+    { name = "Thamindu Hatharasinha" }
 ]
 keywords = ["mcp", "sinhala", "translation", "gemini", "ai"]
 classifiers = [
@@ -30,9 +30,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/sinhala-mcp"
-Repository = "https://github.com/yourusername/sinhala-mcp"
-Issues = "https://github.com/yourusername/sinhala-mcp/issues"
+Homepage = "https://github.com/Thamindu-Dev/sinhala-mcp"
+Repository = "https://github.com/Thamindu-Dev/sinhala-mcp"
+Issues = "https://github.com/Thamindu-Dev/sinhala-mcp/issues"
 
 [project.scripts]
 sinhala-mcp = "sinhala_mcp.server:main"

@@ -28,12 +28,11 @@ except Exception as e:
     print(f"    FAIL: {e}")
     sys.exit(1)
 
-# Test 3: Check Google Generative AI
-print("\n[3] Testing Google Generative AI...")
+# Test 3: Check Google GenAI SDK
+print("\n[3] Testing Google GenAI SDK...")
 try:
-    import google.generativeai as genai
-    print("    OK: Google Generative AI library available")
-    print(f"    WARNING: This library is deprecated by Google")
+    import google.genai
+    print("    OK: Google GenAI SDK available")
 except Exception as e:
     print(f"    FAIL: {e}")
     sys.exit(1)
@@ -42,7 +41,7 @@ except Exception as e:
 print("\n[4] Checking GEMINI_API_KEY...")
 api_key = os.environ.get("GEMINI_API_KEY")
 if api_key:
-    print(f"    OK: API key found ({api_key[:10]}...)")
+    print(f"    OK: API key found (Masked: ************{api_key[-4:] if len(api_key) > 4 else '****'})")
 else:
     print("    INFO: GEMINI_API_KEY not set in environment")
     print("    You need to set it to use the tool:")
