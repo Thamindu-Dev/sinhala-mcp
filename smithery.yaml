@@ -1,0 +1,51 @@
+# Smithery configuration for sinhala-mcp package
+# Production-ready MCP server for Sinhala developers
+
+name: sinhala-mcp
+description: Production-ready MCP server that translates Sinhala/Singlish instructions into English technical prompts using Google Gemini AI. Includes retry logic, timeout handling, input validation, and health checks.
+version: 0.1.0
+license: MIT
+
+# Start command using uvx for direct execution without installation
+startCommand:
+  command: uvx
+  args:
+    - sinhala-mcp
+
+# Environment variables required for this server
+# Stores like Smithery will prompt users for these values during installation
+environmentVariables:
+  - name: GEMINI_API_KEY
+    description: Your Google Gemini API key from https://makersuite.google.com/app/apikey (Required for translation functionality)
+    required: true
+    secret: true
+
+# Display information for stores
+displayName: Sinhala MCP Server
+icon: 🇱🇰
+category: Developer Tools
+tags:
+  - mcp
+  - sinhala
+  - translation
+  - gemini
+  - ai
+  - localization
+  - developer-tools
+  - production-ready
+
+# Author information
+author: sinhala-mcp Contributors
+homepage: https://github.com/yourusername/sinhala-mcp
+repository: https://github.com/yourusername/sinhala-mcp
+
+# Feature highlights for store listing
+features:
+  - Translates Sinhala/Singlish to English technical prompts
+  - Uses Google Gemini 2.0 Flash (latest model)
+  - Production-ready with error handling and logging
+  - Input validation and security checks
+  - Health check endpoint for monitoring
+  - Retry logic for API failures
+  - Timeout protection
+  - Rate limit handling
