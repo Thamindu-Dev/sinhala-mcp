@@ -23,6 +23,20 @@
 
 ## 📦 Installation
 
+### Prerequisites
+
+This tool requires [uv](https://github.com/astral-sh/uv) to be installed.
+
+**Windows:**
+```powershell
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+**macOS / Linux:**
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
 ### Using uvx (Recommended - No installation required)
 
 ```bash
@@ -57,7 +71,8 @@ uv pip install sinhala-mcp
 #### Claude Desktop Configuration
 
 **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-**Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+
+**Windows:** `%APPDATA%\Roaming\claude-code\mcp_settings.json` or `%APPDATA%\claude-code\claude_desktop_config.json`
 
 ```json
 {
@@ -123,7 +138,7 @@ Translates Sinhala or Singlish instructions into precise English technical promp
 
 **Example:**
 ```
-Translate "mama login ekak hadanna one" using translate_sinhala_instruction
+Translate "mata login page ekak hadanna one" using translate_sinhala_instruction
 ```
 
 **Output:**
@@ -165,7 +180,7 @@ Timestamp: 2025-01-26T12:00:00.000000
 
 **Input (Sinhala):**
 ```
-"Mama dashboard ekak denna user stats tikkai"
+"Mata dashboard ekak denna user stats display karanna example ekka"
 ```
 
 **Translated Output:**
@@ -182,7 +197,7 @@ Create a user analytics dashboard with:
 
 **Input (Sinhala):**
 ```
-"Database eka connect karanna API endpoint ekak hadala ganna"
+"Database eka connect karanna API endpoint ekak hadala denna"
 ```
 
 **Translated Output:**
@@ -199,7 +214,7 @@ Implement database integration with REST API:
 
 **Input (Sinhala):**
 ```
-"Profile page eka photo upload eka danne"
+"Profile page eke photo upload eka hadanna"
 ```
 
 **Translated Output:**
@@ -346,23 +361,16 @@ Built with:
 - [Google GenAI SDK](https://github.com/googleapis/python-genai) - Official Python SDK
 - [MCP Python SDK](https://github.com/jlowin/mcp-python) - MCP implementation
 
-## 📈 Roadmap
-
-- [ ] Add more language pairs (Tamil, etc.)
-- [ ] Support for streaming responses
-- [ ] Custom system prompt configuration
-- [ ] Translation history/caching
-- [ ] Web UI for testing
 
 ## 👨‍💻 About the Developer
 
-**sinhala-mcp** was created by **Thamindu Hatharasinha**.
+**sinhala-mcp** was created by **Thamindu Hatharasinghe**.
 
 - 🌐 **Portfolio**: [www.thamidu.me](https://www.thamidu.me)
 - 🐙 **GitHub**: [Thamindu-Dev](https://github.com/Thamindu-Dev)
 
 ---
 
-**Made with ❤️ for Sinhala-speaking developers worldwide**
+**Made with ❤️ for Sinhala developers**
 
 For more information about MCP, visit [modelcontextprotocol.io](https://modelcontextprotocol.io/).
