@@ -89,6 +89,16 @@ uv pip install sinhala-mcp
 }
 ```
 
+
+
+#### Claude Code CLI
+
+The Claude Code CLI typically reads the configuration from the standard Claude Desktop configuration file.
+
+1.  Follow the **Claude Desktop Configuration** steps above.
+2.  Ensure the `GEMINI_API_KEY` is set in your environment variables if the CLI doesn't pick it up from the config.
+3.  Run `claude` - it should automatically detect the configured MCP servers.
+
 #### Command Line / Development
 
 ```bash
