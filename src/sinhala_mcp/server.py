@@ -11,6 +11,8 @@ import sys
 from datetime import datetime
 from typing import Any
 
+from . import __version__
+
 # Configure structured logging
 logging.basicConfig(
     level=logging.INFO,
@@ -38,7 +40,7 @@ MAX_INSTRUCTION_LENGTH = 5000
 API_TIMEOUT_SECONDS = 30
 MAX_RETRIES = 2
 RETRY_DELAY_SECONDS = 1
-DEFAULT_MODEL = "gemini-1.5-flash"
+DEFAULT_MODEL = "gemini-2.5-flash-lite"
 
 # System prompt for translation
 TRANSLATION_SYSTEM_PROMPT = """Act as a Senior Technical Product Manager. Translate this Sinhala/Singlish input into a precise, step-by-step English technical specification for an AI coding agent.
@@ -328,7 +330,7 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
                 TextContent(
                     type="text",
                     text=f"Health Check: PASSED\n"
-                    f"Server: sinhala-mcp v0.1.0\n"
+                    f"Server: sinhala-mcp v{__version__}\n"
                     f"API Connection: Active\n"
                     f"Timestamp: {datetime.now().isoformat()}",
                 )
@@ -349,7 +351,7 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
 
 def main():
     """Entry point for the sinhala-mcp CLI command."""
-    logger.info("Starting sinhala-mcp server v0.1.0")
+    logger.info(f"Starting sinhala-mcp server v{__version__}")
 
     async def run_server():
         try:

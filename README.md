@@ -1,10 +1,31 @@
-# sinhala-mcp 🇱🇰
+<div align="center">
 
-**Production-ready MCP server** that translates Sinhala/Singlish instructions into English technical prompts using Google Gemini AI.
+# 🇱🇰 sinhala-mcp
 
+### **🚀 Sri Lanka's First AI-Powered MCP Server for Sinhala Developers**
+
+**Break the language barrier. Code in your mother tongue.**
+
+[![PyPI Version](https://img.shields.io/pypi/v/sinhala-mcp?color=blue&label=PyPI)](https://pypi.org/project/sinhala-mcp/)
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-Compatible-orange)](https://modelcontextprotocol.io/)
+[![Made in Sri Lanka](https://img.shields.io/badge/Made%20in-Sri%20Lanka-red)](https://github.com/Thamindu-Dev/sinhala-mcp)
+
+**A production-ready Model Context Protocol server that translates Sinhala/Singlish instructions into precise English technical specifications using Google Gemini AI.**
+
+</div>
+
+---
+
+## 🌟 Why sinhala-mcp?
+
+As the **first of its kind in Sri Lanka**, `sinhala-mcp` empowers Sinhala-speaking developers to:
+
+- 💬 **Code naturally** in your preferred language (Sinhala or Singlish)
+- 🎯 **Get precise technical translations** optimized for AI coding agents
+- 🚀 **Boost productivity** by removing language friction from development workflows
+- 🔥 **Stay ahead** with cutting-edge AI integration via Google's Gemini 2.5 Flash Lite
 
 ## ✨ Features
 
@@ -19,13 +40,32 @@
   - Health check endpoint for monitoring
   - Rate limit handling
 - 📦 **MCP Compliant**: Works with Claude Desktop, VS Code MCP client, and other MCP-compatible tools
-- 🎯 **Latest AI**: Uses Google GenAI SDK with Gemini 2.0 Flash (GA as of May 2025)
+- 🎯 **Latest AI**: Uses Google GenAI SDK with Gemini 2.5 Flash Lite (optimized for high throughput)
 
 ## 📦 Installation
 
-### Prerequisites
+### Quick Install with pip (Recommended)
 
-This tool requires [uv](https://github.com/astral-sh/uv) to be installed.
+```bash
+pip install sinhala-mcp
+```
+
+### Quick Install with uv
+
+```bash
+uv pip install sinhala-mcp
+```
+
+### Using uvx (Run without installing)
+
+```bash
+# Just run it directly - no installation needed!
+uvx sinhala-mcp
+```
+
+### Prerequisites for uvx
+
+If you want to use `uvx` to run without installing, you need [uv](https://github.com/astral-sh/uv) installed:
 
 **Windows:**
 ```powershell
@@ -35,25 +75,6 @@ powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 **macOS / Linux:**
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-### Using uvx (Recommended - No installation required)
-
-```bash
-# Just run it directly!
-uvx sinhala-mcp
-```
-
-### Using pip
-
-```bash
-pip install sinhala-mcp
-```
-
-### Using uv
-
-```bash
-uv pip install sinhala-mcp
 ```
 
 ## 🔑 Configuration
@@ -78,8 +99,7 @@ uv pip install sinhala-mcp
 {
   "mcpServers": {
     "sinhala-mcp": {
-      "command": "uvx",
-      "args": ["sinhala-mcp"],
+      "command": "sinhala-mcp",
       "env": {
         "GEMINI_API_KEY": "your-api-key-here"
       }
@@ -87,6 +107,8 @@ uv pip install sinhala-mcp
   }
 }
 ```
+
+**Note**: If you installed with pip, use `"command": "sinhala-mcp"`. If using uvx without installing, use `"command": "uvx", "args": ["sinhala-mcp"]`.
 
 #### VS Code MCP Extension
 
@@ -94,8 +116,7 @@ uv pip install sinhala-mcp
 {
   "mcp.servers": {
     "sinhala-mcp": {
-      "command": "uvx",
-      "args": ["sinhala-mcp"],
+      "command": "sinhala-mcp",
       "env": {
         "GEMINI_API_KEY": "your-api-key-here"
       }
@@ -104,15 +125,47 @@ uv pip install sinhala-mcp
 }
 ```
 
+**Note**: If you installed with pip, use `"command": "sinhala-mcp"`. If using uvx without installing, use `"command": "uvx", "args": ["sinhala-mcp"]`.
+
 
 
 #### Claude Code CLI
 
-The Claude Code CLI typically reads the configuration from the standard Claude Desktop configuration file.
+The Claude Code CLI reads the configuration from `mcp_settings.json`:
 
-1.  Follow the **Claude Desktop Configuration** steps above.
-2.  Ensure the `GEMINI_API_KEY` is set in your environment variables if the CLI doesn't pick it up from the config.
-3.  Run `claude` - it should automatically detect the configured MCP servers.
+**Windows:** `%APPDATA%\Roaming\claude-code\mcp_settings.json`
+**macOS / Linux:** `~/.config/claude-code/mcp_settings.json`
+
+```json
+{
+  "mcpServers": {
+    "sinhala-mcp": {
+      "command": "python",
+      "args": ["-m", "sinhala_mcp.server"],
+      "env": {
+        "GEMINI_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}
+```
+
+Or if you installed the package:
+
+```json
+{
+  "mcpServers": {
+    "sinhala-mcp": {
+      "command": "sinhala-mcp",
+      "env": {
+        "GEMINI_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}
+```
+
+After updating the configuration, restart the Claude Code CLI to load the MCP server.
 
 #### Command Line / Development
 
@@ -228,6 +281,39 @@ Implement profile photo upload feature:
 - Error handling for upload failures
 ```
 
+### 🎯 Real-World Example (Actual Output)
+
+Here's an actual translation from the tool in action:
+
+**Input (Sinhala):**
+```
+"mata dn ona me tool eka pypi ekata dala uvx wage commands walin quick install karanna puluwn wenna hadanna. wade karala dennako. readme.md ekath update karanna."
+```
+
+**Translated Output:**
+```
+1.  **Package for PyPI:**
+    *   Structure the project as a Python package with a `setup.py` or `pyproject.toml` file.
+    *   Define package metadata including name, version, author, description, and dependencies.
+    *   Ensure the package is installable via `pip install <package-name>`.
+2.  **Command-Line Interface (CLI) Integration:**
+    *   Implement a CLI entry point using a library like `click` or `argparse`.
+    *   Register the CLI command (e.g., `uvx`) in the package setup to be available after installation.
+    *   Define subcommands and arguments for the CLI based on the tool's functionality.
+3.  **README.md Update:**
+    *   Add a comprehensive "Installation" section detailing how to install the package using pip.
+    *   Include instructions on how to run the CLI commands (e.g., `uvx <command> [options]`).
+    *   Update other relevant sections (e.g., Usage, Features) to reflect the CLI integration.
+4.  **Testing:**
+    *   Develop unit and integration tests for the CLI functionality.
+    *   Ensure tests cover installation, command execution, and argument parsing.
+5.  **Deployment to PyPI:**
+    *   Build the package distribution files (sdist and wheel).
+    *   Upload the package to the Python Package Index (PyPI) using `twine`.
+```
+
+*This real example demonstrates how sinhala-mcp transformed a complex Sinhala instruction into a structured, actionable technical specification that was directly used to package this project for PyPI distribution!*
+
 ## 🏗️ Development
 
 ### Setup Development Environment
@@ -285,7 +371,7 @@ sinhala-mcp/
 - **Dependencies**:
   - `mcp>=0.9.0` - Model Context Protocol SDK
   - `google-genai>=1.0.0` - Official Google GenAI SDK (GA)
-- **AI Model**: Gemini 2.0 Flash Experimental
+- **AI Model**: Gemini 2.5 Flash Lite (optimized for high throughput and cost efficiency)
 - **Max Instruction Length**: 5000 characters
 - **API Timeout**: 30 seconds
 - **Retry Logic**: 2 retries with exponential backoff
@@ -364,13 +450,21 @@ Built with:
 
 ## 👨‍💻 About the Developer
 
-**sinhala-mcp** was created by **Thamindu Hatharasinghe**.
+**sinhala-mcp** was created by **Thamindu Hatharasinghe** — a passionate Sri Lankan developer dedicated to breaking language barriers in technology.
+
+As **Sri Lanka's first Sinhala-to-English technical translation tool for developers**, this project represents a milestone in making AI-assisted development accessible to Sinhala-speaking developers worldwide.
 
 - 🌐 **Portfolio**: [www.thamidu.me](https://www.thamidu.me)
 - 🐙 **GitHub**: [Thamindu-Dev](https://github.com/Thamindu-Dev)
 
 ---
 
-**Made with ❤️ for Sinhala developers**
+<div align="center">
+
+**Made with ❤️ in Sri Lanka, for Sinhala developers worldwide**
+
+**⭐ If you find this project helpful, please consider giving it a star on GitHub!**
+
+</div>
 
 For more information about MCP, visit [modelcontextprotocol.io](https://modelcontextprotocol.io/).
