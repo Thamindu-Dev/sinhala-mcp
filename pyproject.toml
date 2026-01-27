@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sinhala-mcp"
-version = "0.1.7"
+version = "0.1.8"
 description = "MCP server for translating Sinhala/Singlish commands into English technical prompts"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,7 +27,7 @@ classifiers = [
 dependencies = [
     "mcp>=0.9.0",
     "google-genai>=1.0.0",
-    "google-api-python-client>=2.0.0",
+    "google-api-core>=1.0.0",
 ]
 
 [project.urls]
@@ -37,11 +37,6 @@ Issues = "https://github.com/Thamindu-Dev/sinhala-mcp/issues"
 
 [project.scripts]
 sinhala-mcp = "sinhala_mcp.server:main"
-sinhala-mcp-setup = "post_install:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sinhala_mcp"]
-
-[tool.hatch.build.targets.wheel.shared-data]
-"setup_vscode.py" = "setup_vscode.py"
-"post_install.py" = "post_install.py"

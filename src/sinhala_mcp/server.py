@@ -40,7 +40,7 @@ MAX_INSTRUCTION_LENGTH = 5000
 API_TIMEOUT_SECONDS = 30
 MAX_RETRIES = 2
 RETRY_DELAY_SECONDS = 1
-DEFAULT_MODEL = "gemini-1.5-flash"
+DEFAULT_MODEL = "gemini-2.5-flash"
 
 def get_model() -> str:
     """Get the Gemini model from environment variable or use default."""
@@ -310,7 +310,7 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             ]
 
     elif name == "health_check":
-        """Health check endpoint."""
+        # Health check endpoint
         api_key = os.environ.get("GEMINI_API_KEY")
 
         if not api_key:
@@ -360,6 +360,10 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
 def main():
     """Entry point for the sinhala-mcp CLI command."""
     logger.info(f"Starting sinhala-mcp server v{__version__}")
+    model = get_model()
+    logger.info(f"Using Gemini model: {model}")
+    if model != DEFAULT_MODEL:
+        logger.info(f"Model overridden via GEMINI_MODEL environment variable")
 
     async def run_server():
         try:
