@@ -20,7 +20,7 @@
 
 ## ⚠️ Compatibility Notice
 
-**VS Code MCP Extension**: This tool may experience compatibility issues with some VS Code MCP extensions due to model validation restrictions. We are actively working on improvements to enhance compatibility. For the best experience, consider using Claude Desktop or Claude Code CLI.
+**IDE Issue**: This tool may experience compatibility issues with some IDEs like vscode due to model validation restrictions. We are actively working on improvements to enhance compatibility. For the best experience, consider using CLI tools or Claude Code CLI.
 
 ---
 
