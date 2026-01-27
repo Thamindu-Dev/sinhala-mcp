@@ -40,7 +40,11 @@ MAX_INSTRUCTION_LENGTH = 5000
 API_TIMEOUT_SECONDS = 30
 MAX_RETRIES = 2
 RETRY_DELAY_SECONDS = 1
-DEFAULT_MODEL = "gemini-2.5-flash-lite"
+DEFAULT_MODEL = "gemini-1.5-flash"
+
+def get_model() -> str:
+    """Get the Gemini model from environment variable or use default."""
+    return os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
 
 # System prompt for translation
 TRANSLATION_SYSTEM_PROMPT = """Act as a Senior Technical Product Manager. Translate this Sinhala/Singlish input into a precise, step-by-step English technical specification for an AI coding agent.
@@ -95,14 +99,14 @@ def validate_instruction(instruction: str) -> tuple[bool, str | None]:
 async def translate_with_gemini(
     client: genai.Client,
     instruction: str,
-    model: str = DEFAULT_MODEL,
+    model: str | None = None,
 ) -> str:
     """Translate instruction using Gemini AI with retry logic.
 
     Args:
         client: Google GenAI client
         instruction: Sinhala/Singlish instruction to translate
-        model: Gemini model to use
+        model: Gemini model to use (if None, uses GEMINI_MODEL env var or default)
 
     Returns:
         Translated English technical prompt
@@ -110,11 +114,14 @@ async def translate_with_gemini(
     Raises:
         SinhalaTranslationError: If translation fails after retries
     """
+    if model is None:
+        model = get_model()
+
     last_error = None
 
     for attempt in range(MAX_RETRIES + 1):
         try:
-            logger.info(f"Translation attempt {attempt + 1}/{MAX_RETRIES + 1}")
+            logger.info(f"Translation attempt {attempt + 1}/{MAX_RETRIES + 1} (model: {model})")
 
             # Configure generation with safety settings
             config = types.GenerateContentConfig(
@@ -318,9 +325,10 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             # Test API connection
             client = genai.Client(api_key=api_key)
             # Simple test with minimal request
+            model = get_model()
             await asyncio.wait_for(
                 client.aio.models.generate_content(
-                    model=DEFAULT_MODEL,
+                    model=model,
                     contents="test",
                 ),
                 timeout=5.0,

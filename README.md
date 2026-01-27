@@ -48,19 +48,18 @@ As the **first of its kind in Sri Lanka**, `sinhala-mcp` empowers Sinhala-speaki
 
 ```bash
 pip install sinhala-mcp
+
+# Run automatic setup (creates VS Code config)
+sinhala-mcp-setup
 ```
 
 ### Quick Install with uv
 
 ```bash
 uv pip install sinhala-mcp
-```
 
-### Using uvx (Run without installing)
-
-```bash
-# Just run it directly - no installation needed!
-uvx sinhala-mcp
+# Run automatic setup
+sinhala-mcp-setup
 ```
 
 ### Prerequisites for uvx
@@ -76,6 +75,54 @@ powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
+
+### Manual Installation from Source
+
+If you encounter issues with PyPI installation (especially "model not found" errors in VS Code), install directly from source:
+
+```bash
+# Clone the repository
+git clone https://github.com/Thamindu-Dev/sinhala-mcp.git
+cd sinhala-mcp
+
+# Install in editable mode
+pip install -e .
+
+# Run automatic setup
+sinhala-mcp-setup
+
+# Or using uv
+uv pip install -e .
+sinhala-mcp-setup
+```
+
+**Benefits of manual installation:**
+- ✅ Bypasses PyPI validation issues
+- ✅ Always uses the latest code from the repository
+- ✅ No waiting for PyPI updates
+- ✅ Works with VS Code MCP extension
+- ✅ Automatic VS Code configuration with `sinhala-mcp-setup`
+
+### Command-Line Installation for CLI Tools
+
+**For Claude Code CLI:**
+
+```bash
+# Option 1: Install from PyPI
+pip install sinhala-mcp
+claude mcp add sinhala-mcp -e GEMINI_API_KEY=your-key -- sinhala-mcp
+
+# Option 2: Manual installation from source
+cd sinhala-mcp
+pip install -e .
+claude mcp add sinhala-mcp -e GEMINI_API_KEY=your-key -- sinhala-mcp
+
+# Option 3: Use uvx (no installation needed)
+claude mcp add sinhala-mcp -e GEMINI_API_KEY=your-key -- uvx sinhala-mcp
+```
+
+**For other MCP-compatible CLI tools:**
+Replace `claude mcp add` with the appropriate command for your CLI tool.
 
 ## 🔑 Configuration
 
@@ -108,7 +155,25 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 }
 ```
 
+**Optional - Override the default Gemini model:**
+
+```json
+{
+  "mcpServers": {
+    "sinhala-mcp": {
+      "command": "sinhala-mcp",
+      "env": {
+        "GEMINI_API_KEY": "your-api-key-here",
+        "GEMINI_MODEL": "gemini-2.5-flash-lite"
+      }
+    }
+  }
+}
+```
+
 **Note**: If you installed with pip, use `"command": "sinhala-mcp"`. If using uvx without installing, use `"command": "uvx", "args": ["sinhala-mcp"]`.
+
+**Available models**: `gemini-2.5-flash` (default), `gemini-2.5-flash-lite`, `gemini-2.5-pro`, `gemini-1.5-flash`
 
 #### VS Code MCP Extension
 
@@ -125,9 +190,109 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 }
 ```
 
+**Optional - Override the default Gemini model:**
+
+```json
+{
+  "mcp.servers": {
+    "sinhala-mcp": {
+      "command": "sinhala-mcp",
+      "env": {
+        "GEMINI_API_KEY": "your-api-key-here",
+        "GEMINI_MODEL": "gemini-2.5-flash-lite"
+      }
+    }
+  }
+}
+```
+
 **Note**: If you installed with pip, use `"command": "sinhala-mcp"`. If using uvx without installing, use `"command": "uvx", "args": ["sinhala-mcp"]`.
 
+**Available models**: `gemini-2.5-flash` (default), `gemini-2.5-flash-lite`, `gemini-2.5-pro`, `gemini-1.5-flash`
 
+**⚡ Automatic VS Code Setup:**
+
+After installing, simply run:
+```bash
+sinhala-mcp-setup
+```
+
+This command automatically:
+- ✅ Creates `.vscode/settings.json` in your project
+- ✅ Configures model sampling for sinhala-mcp
+- ✅ Sets up all required permissions
+
+No manual configuration needed!
+
+#### Manual Setup for Antigravity IDE & Other IDEs
+
+**For IDEs that don't support pip installation (v0.1.7+):**
+
+If your IDE cannot install packages via pip, follow these manual setup steps:
+
+**Step 1: Clone the repository**
+```bash
+git clone https://github.com/Thamindu-Dev/sinhala-mcp.git
+cd sinhala-mcp
+```
+
+**Step 2: Create `.vscode/mp.json` in your project root**
+
+Create a file named `.vscode/mp.json` with the following configuration:
+
+```json
+{
+    "servers": {
+        "sinhala-mcp": {
+            "command": "uvx",
+            "args": [
+                "sinhala-mcp==0.1.7"
+            ],
+            "env": {
+                "GEMINI_API_KEY": "${input:gemini_api_key}",
+                "GEMINI_MODEL": "${input:gemini_model}"
+            },
+            "type": "stdio"
+        }
+    },
+    "inputs": [
+        {
+            "id": "gemini_api_key",
+            "type": "promptString",
+            "description": "Google Gemini API Key",
+            "default": ""
+        },
+        {
+            "id": "gemini_model",
+            "type": "promptString",
+            "description": "Gemini Model (optional)",
+            "default": "gemini-2.5-flash-lite"
+        }
+    ]
+}
+```
+
+**Step 3: Configure VS Code settings for model sampling**
+
+Create or update `.vscode/settings.json` with:
+
+```json
+{
+    "chat.mcp.serverSampling": {
+        "sinhala-mcp/.vscode/mp.json: sinhala-mcp": {
+            "allowedModels": [
+                "copilot/auto",
+                "gemini-2.5-flash",
+                "gemini-2.5-flash-lite",
+                "gemini-2.5-pro",
+                "gemini-1.5-flash"
+            ]
+        }
+    }
+}
+```
+
+**Note:** Using `uvx sinhala-mcp==0.1.7` will automatically download the package from PyPI without requiring local pip installation.
 
 #### Claude Code CLI
 
@@ -165,6 +330,23 @@ Or if you installed the package:
 }
 ```
 
+**Optional - Override the default Gemini model:**
+
+```json
+{
+  "mcpServers": {
+    "sinhala-mcp": {
+      "command": "python",
+      "args": ["-m", "sinhala_mcp.server"],
+      "env": {
+        "GEMINI_API_KEY": "your-api-key-here",
+        "GEMINI_MODEL": "gemini-2.5-flash-lite"
+      }
+    }
+  }
+}
+```
+
 After updating the configuration, restart the Claude Code CLI to load the MCP server.
 
 #### Command Line / Development
@@ -180,7 +362,45 @@ set GEMINI_API_KEY=your-api-key-here
 $env:GEMINI_API_KEY="your-api-key-here"
 ```
 
+**Optional - Override the default Gemini model:**
+
+```bash
+# Linux/macOS
+export GEMINI_MODEL="gemini-2.5-flash-lite"
+
+# Windows CMD
+set GEMINI_MODEL=gemini-2.5-flash-lite
+
+# Windows PowerShell
+$env:GEMINI_MODEL="gemini-2.5-flash-lite"
+```
+
+**Available models:**
+- `gemini-1.5-flash` (default) - **Best VS Code compatibility**
+- `gemini-2.5-flash-lite` - Highest rate limits, most cost-efficient (override with `GEMINI_MODEL`)
+- `gemini-2.5-flash` - Best price-performance (override with `GEMINI_MODEL`)
+- `gemini-2.5-pro` - Advanced thinking model (override with `GEMINI_MODEL`)
+
+**Note:** VS Code users can override to newer models by setting `GEMINI_MODEL` environment variable.
+
 ## 🛠️ Available Tools
+
+### How to Use
+
+This MCP server translates your Sinhala/Singlish instructions into English technical prompts. You need to explicitly request the translation tool.
+
+**To translate:**
+- Say: "Use `translate_sinhala_instruction` to translate: [your Sinhala text]"
+- Or: "Translate using sinhala-mcp: [your instruction]"
+- Or: "MCP: translate_sinhala_instruction [your text]"
+
+**Example:**
+```
+You: Use translate_sinhala_instruction to translate "mata login form ekak hadanna one"
+
+Claude: [Original: mama login ekak hadanna one
+         Translated: Implement a user authentication system with login functionality...]
+```
 
 ### 1. `translate_sinhala_instruction`
 
@@ -371,7 +591,7 @@ sinhala-mcp/
 - **Dependencies**:
   - `mcp>=0.9.0` - Model Context Protocol SDK
   - `google-genai>=1.0.0` - Official Google GenAI SDK (GA)
-- **AI Model**: Gemini 2.5 Flash Lite (optimized for high throughput and cost efficiency)
+- **AI Model**: Gemini 1.5 Flash (default, VS Code compatible) - Supports all 2.x models via `GEMINI_MODEL` override
 - **Max Instruction Length**: 5000 characters
 - **API Timeout**: 30 seconds
 - **Retry Logic**: 2 retries with exponential backoff
@@ -433,6 +653,30 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 3.  **Translation is empty or incorrect**
     - The model might have blocked the content due to safety settings. Try rephrasing the instruction.
+
+4.  **"Model not supported" or "Model not found" Error in VS Code**
+    - **Cause**: VS Code's MCP extension validates model names and may reject newer models.
+    - **Solution 1 - Manual Installation**: Install from source instead of PyPI:
+      ```bash
+      git clone https://github.com/Thamindu-Dev/sinhala-mcp.git
+      cd sinhala-mcp
+      pip install -e .
+      ```
+    - **Solution 2 - Use Compatible Configuration**: Ensure your VS Code `settings.json` uses the installed command:
+      ```json
+      {
+        "mcp.servers": {
+          "sinhala-mcp": {
+            "command": "sinhala-mcp",
+            "env": {
+              "GEMINI_API_KEY": "your-api-key-here",
+              "GEMINI_MODEL": "gemini-1.5-flash"
+            }
+          }
+        }
+      }
+      ```
+    - **Solution 3 - Override to Newer Model**: After successful installation, add `GEMINI_MODEL` environment variable to use newer models like `gemini-2.5-flash-lite` for better rate limits.
 
 ## 🆘 Support
 
